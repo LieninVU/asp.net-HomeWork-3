@@ -1,0 +1,44 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    
+    <div style="margin-top: 30px;">
+        <h2>Browser Information Detector</h2>
+        <button id="detectBtn" class="btn btn-primary">Detect Browser Info</button>
+        
+        <div id="result" style="margin-top: 20px; display: none;">
+            <h3>Detected Information:</h3>
+            <div class="card">
+                <div class="card-body">
+                    <p><strong>Browser Type:</strong> <span id="browserType"></span></p>
+                    <p><strong>Device Type:</strong> <span id="deviceType"></span></p>
+                    <p><strong>Operating System:</strong> <span id="osType"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('detectBtn').addEventListener('click', async () => {
+        try {
+            const response = await fetch('/browser');
+            const data = await response.json();
+            
+            document.getElementById('browserType').textContent = data.type;
+            document.getElementById('deviceType').textContent = data.device;
+            document.getElementById('osType').textContent = data.operatingSystem;
+            
+            document.getElementById('result').style.display = 'block';
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Error detecting browser info: ' + error.message);
+        }
+    });
+</script>
